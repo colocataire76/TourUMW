@@ -38,12 +38,13 @@ public class TourUMW {
                 // umw_campus_2.txt
                 System.out.println("Enter a text filename ending in .txt, [q]uit, check your [b]ackpack, [p]ick up or [d]rop an item, or go [n]orth, [s]outh, [e]ast, or [w]est: ");
                 userdemand = in.nextLine();
-                if (tourumw.promptUser(userdemand) != null) {
-                    tourumw.promptUser(userdemand).carryOut(tourumw.tours);
+                UserInputCommand u = tourumw.promptUser(userdemand);
+                if (u != null) {
+                    System.out.println(u.carryOut(tourumw.tours));
                 } else {
                     System.err.println("Unknown request. Please try again.");
                 }
-                tourumw.promptUser(userdemand);
+                u = tourumw.promptUser(userdemand);
             }
         } catch (IllegalArgumentException error) {
             System.err.println(error.getMessage());

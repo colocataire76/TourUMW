@@ -72,12 +72,6 @@ public class TourStatus {
     	Location loc = currentLocation.leaveLocation(dir);
     	currentLocation = loc;
 	System.out.println(currentLocation.getName() + "\n");
-	if (currentLocation.getVisited()) {
-        	System.out.println("You have visited this location before.\n");
-	} else {
-		System.out.println(currentLocation.getDescription() + "\n");
-		currentLocation.setVisited(true);
-        }
 
     }
     
@@ -119,11 +113,7 @@ public class TourStatus {
      * @return 
      */
     public Item pickupItemFromLocation(String name) {
-        Item it = null;
-        for (int i = 0; i < backpack.size(); i++){
-            if (backpack.get(i).getName().equalsIgnoreCase(name))
-                it = backpack.get(i);
-        }
+        Item it = currentLocation.getItemNamed(name);
         backpack.add(it);
     	System.out.println("You got the " + currentLocation.getItemNamed(name).getName());
     	System.out.println(currentLocation.getItemNamed(name).getMessage());
