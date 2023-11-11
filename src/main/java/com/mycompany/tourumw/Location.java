@@ -67,7 +67,7 @@ public class Location {
    */
   public  String getDescription(){
       if (haveVisited) {
-          return "\n\n"+ getItemsInLocation() + "\n"+ getDoorsFriendly();
+          return "You have visited this location before.\n\n"+ getItemsInLocation() + "\n"+ getDoorsFriendly();
       } else {
           return description + "\n\n"+ getItemsInLocation() + "\n"+ getDoorsFriendly();
       }

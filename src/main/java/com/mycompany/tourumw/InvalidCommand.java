@@ -10,7 +10,7 @@ public class InvalidCommand implements UserInputCommand {
          * @param invalidCommand 
          */
         public InvalidCommand(String invalidCommand){
-                System.err.println("We don't do " + invalidCommand + " here.");
+                System.err.println(invalidCommand);
                 
         }
         /**

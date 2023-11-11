@@ -8,13 +8,22 @@ package com.mycompany.tourumw;
 public class PickupCommand implements UserInputCommand {
         private String itemName = "";
 	public PickupCommand(String itemName) {
-		String[] itemn = itemName.split("p ");
+            String[] itemn = null;
+		if (itemName.startsWith("p ")) {
+                    itemn = itemName.split("p ");
+                } else if (itemName.startsWith("pickup ")) {
+                    itemn = itemName.split("pickup ");
+                }
                 this.itemName = itemn[1];
 	}
+        // do no crash on picking up nonexistent item
 	@Override
 	public String carryOut(TourStatus ts) {
-            ts.pickupItemFromLocation(itemName);
-		return ts.getItemFromBackpack(itemName).getMessage();
+            if (ts.pickupItemFromLocation(itemName) == null) {
+                return null;
+            } else {
+                return ts.getItemFromBackpack(itemName).getMessage();
+            }
 	}
 
 }

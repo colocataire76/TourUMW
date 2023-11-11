@@ -11,8 +11,13 @@ public class DropCommand implements UserInputCommand {
          * @param itemName 
          */
         public DropCommand(String itemName) {
-            String[] itemn = itemName.split("d ");
-            this.itemName = itemn[1];
+           String[] itemn = null;
+		if (itemName.startsWith("d ")) {
+                    itemn = itemName.split("d ");
+                } else if (itemName.startsWith("drop ")) {
+                    itemn = itemName.split("drop ");
+                }
+                this.itemName = itemn[1];
         }
     
         /**
@@ -20,10 +25,15 @@ public class DropCommand implements UserInputCommand {
          * @param ts is TourStatus.
          * @return confirmation.
          */
+        //do not drop a nonexistent item!
 	@Override
 	public String carryOut(TourStatus ts) {
-		ts.dropItemFromBackpack(itemName);
-		return "You dropped: " + itemName + " in " + ts.getCurrentLocation().getName() + ".";
+		if (ts.dropItemFromBackpack(itemName) == null) {
+                    return null;
+                } else {
+                    return "You dropped: " + itemName + " in " + ts.getCurrentLocation().getName() + ".";
+                }
+		
 	}
 
 }

@@ -1,9 +1,7 @@
 package com.mycompany.tourumw;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -28,23 +26,25 @@ public class TourUMW {
             TourUMW tourumw = new TourUMW();
             
             System.out.println("Welcome to the virtual UMW tour!");
-            System.out.println("WARNING: This is a development stage program, and there WILL be bugs. It may not even run AT ALL.");
+            System.out.println("WARNING: This is a development stage program, and there WILL be bugs.\nIt may not even run AT ALL.\n\n");
             System.out.println("Though this was originally made for UMW, theoretically you should be able to tour any college or university with this program.");
-            System.out.println("Load a text file containing the campus data first (and pray this program doesn't crash).");
+            System.out.println("It is recommended to load a text file containing the campus data first.\n\n");
            Scanner in = new Scanner(System.in);
         try {
             String userdemand = "";
             while (!"q".equals(userdemand)) {
                 // umw_campus_2.txt
-                System.out.println("Enter a text filename ending in .txt, [q]uit, check your [b]ackpack, [p]ick up or [d]rop an item, or go [n]orth, [s]outh, [e]ast, or [w]est: ");
+                System.out.println("You can:\nEnter a text filename ending in .txt\n[q]uit\nCheck your [b]ackpack\n[p]ick up or [d]rop an item\nGo [n]orth, [s]outh, [e]ast, or [w]est: ");
                 userdemand = in.nextLine();
                 UserInputCommand u = tourumw.promptUser(userdemand);
                 if (u != null) {
-                    System.out.println(u.carryOut(tourumw.tours));
+                    String ustr = u.carryOut(tourumw.tours);
+                    if (ustr != null) {
+                        System.out.println(ustr);
+                    } 
                 } else {
                     System.err.println("Unknown request. Please try again.");
                 }
-                u = tourumw.promptUser(userdemand);
             }
         } catch (IllegalArgumentException error) {
             System.err.println(error.getMessage());
@@ -90,15 +90,15 @@ public class TourUMW {
             System.out.println("Bye.");
             System.exit(0);
         }
-        else if (input.startsWith("d ")) {
+        else if (input.startsWith("d ") || input.startsWith("drop ")) {
             DropCommand drop = new DropCommand(input);
             return drop;
         }
-        else if (input.startsWith("p ")) {
+        else if (input.startsWith("p ") || input.startsWith("pickup ")) {
             PickupCommand pick = new PickupCommand(input);
             return pick;
         }
-        else if (input.equalsIgnoreCase("b")) {
+        else if (input.equalsIgnoreCase("b") || input.equalsIgnoreCase("backpack")) {
             BackpackCommand back = new BackpackCommand();
             return back;
         }

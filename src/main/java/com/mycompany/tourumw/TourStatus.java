@@ -102,6 +102,10 @@ public class TourStatus {
             if (backpack.get(i).getName().equalsIgnoreCase(name))
                 it = backpack.get(i);
         }
+        if (it == null) {
+            System.err.println("You don't have a " + name + " to drop.");
+            return null;
+        }
         backpack.remove(it);
         currentLocation.addItem(it);
         return it;
@@ -114,11 +118,15 @@ public class TourStatus {
      */
     public Item pickupItemFromLocation(String name) {
         Item it = currentLocation.getItemNamed(name);
-        backpack.add(it);
+        if (it != null) {
+            backpack.add(it);
     	System.out.println("You got the " + currentLocation.getItemNamed(name).getName());
     	System.out.println(currentLocation.getItemNamed(name).getMessage());
         currentLocation.removeItem(it);
     	return currentLocation.getItemNamed(name);
+        } else {
+        return null;
+        }
     }
     
     /**

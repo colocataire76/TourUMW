@@ -17,7 +17,6 @@ public class BackpackCommand implements UserInputCommand {
          */
         @Override
         public String carryOut(TourStatus ts) {
-            System.out.println(ts.listBackpackItems());
         	return ts.listBackpackItems();
         }
 }
