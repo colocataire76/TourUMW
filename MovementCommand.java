@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 /**
  * Move around with n s e or w.
  * @author Colin Chu

@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 /**
  * List backpack items.
  * @author Colin Chu

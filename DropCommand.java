@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 /**
  * Drop an item into the location.
  * @author Colin Chu

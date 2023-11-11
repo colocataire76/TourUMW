@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 
 /**
  * Pick up an item from the location and add it to the backpack.

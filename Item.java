@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 
 import java.util.Scanner;
 /**

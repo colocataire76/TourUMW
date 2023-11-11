@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 /**
  * An interface for a command.
  * @author Colin Chu

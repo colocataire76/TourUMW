@@ -1,4 +1,4 @@
-package com.mycompany.tourumw;
+ 
 
 /**
  * This is a constructor for a door, containing two locations and a direction string.
